@@ -8,11 +8,15 @@ import datetime
 import argparse
 from dateutil.relativedelta import relativedelta
 
-# Specific path to Zen browser cookies
-ZEN_COOKIES_PATH = r"C:\Users\AlexSouthwell\AppData\Roaming\zen\Profiles\lzvexfgi.Default (release)\cookies.sqlite"
+# Path to a local Zen/Firefox cookies.sqlite file.
+# Set this with ZEN_COOKIES_PATH rather than committing a machine-specific path.
+ZEN_COOKIES_PATH = os.environ.get("ZEN_COOKIES_PATH")
 
 async def extract_zen_cookies():
     """Extract cookies from Zen browser's Firefox profile"""
+    if not ZEN_COOKIES_PATH:
+        raise EnvironmentError("Set ZEN_COOKIES_PATH to your Zen/Firefox cookies.sqlite path")
+
     cookie_path = pathlib.Path(ZEN_COOKIES_PATH)
     
     if not cookie_path.exists():
