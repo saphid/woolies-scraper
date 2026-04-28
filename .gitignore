@@ -38,3 +38,7 @@ temp_cookies.sqlite
 *.json
 *.png
 *.html
+# Generated scraper artifacts
+woolworths_shopping_history*.json
+.env
+.venv/
